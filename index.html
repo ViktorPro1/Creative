@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Creative Resume — WebStart Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  body { margin: 0; background: #f5f0ff; font-family: 'DM Sans', sans-serif; color: #1a0a1e; }
+  .page { max-width: 860px; margin: 40px auto; background: #fff; box-shadow: 0 8px 48px rgba(180,30,80,0.10); overflow: hidden; }
+  .header { display: grid; grid-template-columns: 1fr 260px; }
+  .header-left { background: #e8144a; color: #fff; padding: 48px 44px 40px; position: relative; overflow: hidden; }
+  .header-left::before { content: ''; position: absolute; top: -60px; right: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,0.07); }
+  .header-left::after { content: ''; position: absolute; bottom: -40px; left: -30px; width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,0.05); }
+  .header-left h1 { font-family: 'Syne', sans-serif; font-size: 38px; font-weight: 800; line-height: 1.1; margin-bottom: 8px; position: relative; z-index: 1; }
+  .header-left .role { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.75); position: relative; z-index: 1; }
+  .header-right { background: #1a0a1e; color: #fff; padding: 48px 32px 40px; display: flex; flex-direction: column; justify-content: space-between; }
+  .avatar-ring { width: 88px; height: 88px; border-radius: 50%; background: #e8144a; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 24px; }
+  .contact-list { list-style: none; }
+  .contact-list li { font-size: 12.5px; color: rgba(255,255,255,0.7); margin-bottom: 9px; display: flex; align-items: center; gap: 8px; }
+  .contact-list li span { color: #ff6b98; font-size: 10px; }
+  .body { display: grid; grid-template-columns: 1fr 260px; }
+  .main { padding: 40px 44px; }
+  .sidebar { background: #fdf5f8; padding: 40px 28px; border-left: 1px solid #f0d8e2; }
+  .section { margin-bottom: 36px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #e8144a; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: #f0d8e2; }
+  .timeline { position: relative; padding-left: 20px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 0; width: 2px; background: linear-gradient(180deg, #e8144a 0%, #f0d8e2 100%); }
+  .tl-item { position: relative; margin-bottom: 26px; }
+  .tl-dot { position: absolute; left: -24px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: #e8144a; border: 2px solid #fff; box-shadow: 0 0 0 2px #e8144a; }
+  .tl-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+  .tl-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: #1a0a1e; }
+  .tl-date { font-size: 11.5px; color: #e8144a; font-weight: 500; background: #fde8ef; padding: 2px 9px; border-radius: 20px; }
+  .tl-company { font-size: 13px; color: #8a3a55; font-weight: 500; margin-bottom: 8px; }
+  .tl-text { font-size: 13.5px; color: #3a2030; line-height: 1.65; }
+  .summary-text { font-size: 14px; color: #3a2030; line-height: 1.8; }
+  .portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .portfolio-item { background: #f9f0f4; border-radius: 8px; padding: 14px; }
+  .portfolio-item .p-label { font-size: 11px; color: #e8144a; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px; }
+  .portfolio-item .p-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: #1a0a1e; margin-bottom: 3px; }
+  .portfolio-item .p-desc { font-size: 11.5px; color: #7a4a60; }
+  .sidebar-title { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #e8144a; margin-bottom: 14px; }
+  .sidebar-section { margin-bottom: 28px; }
+  .skill-row { margin-bottom: 11px; }
+  .skill-name { font-size: 13px; color: #1a0a1e; font-weight: 500; margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .skill-name span { color: #e8144a; font-size: 12px; }
+  .skill-track { background: #f0d8e2; height: 4px; border-radius: 4px; }
+  .skill-fill { height: 4px; border-radius: 4px; background: #e8144a; }
+  .tool-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: #fff; border: 1px solid #f0d8e2; font-size: 12px; color: #8a3a55; padding: 4px 11px; border-radius: 20px; font-weight: 500; }
+  .lang-row { display: flex; justify-content: space-between; font-size: 13px; color: #3a2030; margin-bottom: 7px; }
+  .dot-row { display: flex; gap: 4px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #f0d8e2; }
+  .dot.active { background: #e8144a; }
+  .watermark { text-align: center; padding: 12px; font-size: 11px; color: #c0a0b0; letter-spacing: 1px; background: #fdf5f8; border-top: 1px solid #f0d8e2; }
+  @media print { body { background: #fff; } .page { box-shadow: none; margin: 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="header-left">
+      <h1>Марія<br/>Петренко</h1>
+      <div class="role">UI/UX Designer & Brand Strategist</div>
+    </div>
+    <div class="header-right">
+      <div class="avatar-ring">МП</div>
+      <ul class="contact-list">
+        <li><span>✉</span> m.petrenko@design.ua</li>
+        <li><span>☎</span> +38 (050) 987-65-43</li>
+        <li><span>◎</span> Львів, Україна</li>
+        <li><span>⬡</span> behance.net/mpetrenko</li>
+        <li><span>⬡</span> dribbble.com/mpetrenko</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="main">
+      <div class="section">
+        <div class="section-title">Про мене</div>
+        <p class="summary-text">Дизайнер з 6-річним досвідом створення цифрових продуктів, брендів та маркетингових матеріалів. Поєдную стратегічне мислення з вишуканою візуальною мовою. Мої роботи отримали нагороди на Awwwards та Red Dot Design Award.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Досвід</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-top">
+              <span class="tl-title">Lead UI/UX Designer</span>
+              <span class="tl-date">2022 — дотепер</span>
+            </div>
+            <div class="tl-company">Nova Digital Agency, Львів</div>
+            <p class="tl-text">Очолюю дизайн-відділ із 5 дизайнерів. Розробила фірмовий стиль для 12 брендів. Підвищила конверсію клієнтських сайтів на 37%.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-top">
+              <span class="tl-title">Product Designer</span>
+              <span class="tl-date">2020 — 2022</span>
+            </div>
+            <div class="tl-company">FinTech Startup «Monix»</div>
+            <p class="tl-text">Розробила UX мобільного банківського застосунку з 200k+ активних користувачів. Провела 60+ користувацьких інтерв'ю.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-top">
+              <span class="tl-title">Junior Graphic Designer</span>
+              <span class="tl-date">2018 — 2020</span>
+            </div>
+            <div class="tl-company">«Kreativ» Studio, Київ</div>
+            <p class="tl-text">Створювала рекламні матеріали, упаковку та digital-контент для FMCG клієнтів.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Портфоліо</div>
+        <div class="portfolio-grid">
+          <div class="portfolio-item">
+            <div class="p-label">Mobile App</div>
+            <div class="p-title">Monix Banking</div>
+            <div class="p-desc">iOS/Android UX redesign</div>
+          </div>
+          <div class="portfolio-item">
+            <div class="p-label">Branding</div>
+            <div class="p-title">EcoVibe Brand</div>
+            <div class="p-desc">Identity system + packaging</div>
+          </div>
+          <div class="portfolio-item">
+            <div class="p-label">Web Design</div>
+            <div class="p-title">TourUA Platform</div>
+            <div class="p-desc">Awwwards honorable mention</div>
+          </div>
+          <div class="portfolio-item">
+            <div class="p-label">Marketing</div>
+            <div class="p-title">Nova Agency Site</div>
+            <div class="p-desc">Full visual identity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Навички</div>
+        <div class="skill-row">
+          <div class="skill-name">UI Design <span>Expert</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:97%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">UX Research <span>Advanced</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Branding <span>Expert</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:93%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Motion Design <span>Good</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:75%"></div></div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Інструменти</div>
+        <div class="tool-chips">
+          <span class="chip">Figma</span>
+          <span class="chip">Adobe XD</span>
+          <span class="chip">Illustrator</span>
+          <span class="chip">Photoshop</span>
+          <span class="chip">After Effects</span>
+          <span class="chip">Webflow</span>
+          <span class="chip">Framer</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Освіта</div>
+        <div style="font-size:13.5px;font-weight:600;color:#1a0a1e;margin-bottom:3px;">Бакалавр дизайну</div>
+        <div style="font-size:13px;color:#8a3a55;margin-bottom:2px;">Академія мистецтв, Львів</div>
+        <div style="font-size:12px;color:#c08090;">2014 — 2018</div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Мови</div>
+        <div class="lang-row">
+          <span>Українська</span>
+          <div class="dot-row">
+            <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div>
+          </div>
+        </div>
+        <div class="lang-row">
+          <span>Англійська</span>
+          <div class="dot-row">
+            <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="lang-row">
+          <span>Німецька</span>
+          <div class="dot-row">
+            <div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Нагороди</div>
+        <div style="font-size:12.5px;color:#3a2030;line-height:1.7;">
+          🏆 Awwwards — Honorable Mention 2023<br/>
+          🎖 Red Dot Design Award 2022<br/>
+          ⭐ Ukrainian Design Week 2021
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="watermark">WEBSTART STUDIO — resume templates</div>
+</div>
+</body>
+</html>
